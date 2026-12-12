@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-krem: #F7F5F0;
+  --color-surface: #FFFFFF;
+  --color-garis: #E5E0D5;
+  --color-aksen: #1D5C54;
+  --color-aksen-gelap: #14453F;
+  --color-charcoal: #1F2937;
+  --color-terakota: #D94E34;
+  --color-emas: #F4B446;
+  --color-plum: #9E4770;
+  --color-kobalt: #1E56A0;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-krem);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+.spine { transition: transform .35s cubic-bezier(.2, .8, .2, 1); cursor: pointer; }
+.spine:hover { transform: translateY(-14px); }
+
+/* Kamera scanner tidak dicerminkan (non-mirror) */
+[id^="qr"] video { transform: none !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+  .print-area { margin: 0 !important; padding: 0 !important; }
+}
