@@ -1,19 +1,28 @@
-<?php
+﻿<?php
+
 namespace App\Http\Middleware;
+
 use Closure;
 use Illuminate\Http\Request;
-class ForceCors {
-    public function handle(Request $request, Closure $next) {
-        if ($request->isMethod("OPTIONS")) {
-            return response("", 200)
-                ->header("Access-Control-Allow-Origin", "*")
-                ->header("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS")
-                ->header("Access-Control-Allow-Headers", "*");
+use Symfony\Component\HttpFoundation\Response;
+
+class ForceCors
+{
+    public function handle(Request $request, Closure $next): Response
+    {
+        if ($request->isMethod('OPTIONS')) {
+            return response('', 204)
+                ->header('Access-Control-Allow-Origin', '*')
+                ->header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS')
+                ->header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin');
         }
+
         $response = $next($request);
-        $response->headers->set("Access-Control-Allow-Origin", "*");
-        $response->headers->set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
-        $response->headers->set("Access-Control-Allow-Headers", "*");
+
+        $response->headers->set('Access-Control-Allow-Origin', '*');
+        $response->headers->set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
+        $response->headers->set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept, Origin');
+
         return $response;
     }
 }
